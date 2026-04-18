@@ -1,0 +1,6 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "emdash-mail-local",
+  "main": "./test/wrangler-smoke-worker.ts",
+  "compatibility_date": "2026-04-18"
+}

@@ -1,0 +1,46 @@
+{
+  "name": "emdash-mail",
+  "version": "0.1.0",
+  "description": "General outbound transactional mail provider plugin for EmDash.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Cole Price",
+  "homepage": "https://coleprice.com/plugins/emdash-mail",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coleprice/emdash-mail.git"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "types": "./dist/index.d.mts"
+    },
+    "./sandbox": {
+      "import": "./dist/sandbox-entry.mjs",
+      "types": "./dist/sandbox-entry.d.mts"
+    }
+  },
+  "scripts": {
+    "build": "tsdown src/index.ts src/sandbox-entry.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run test"
+  },
+  "peerDependencies": {
+    "emdash": "^0.5.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.14.7",
+    "emdash": "^0.5.0",
+    "tsdown": "^0.21.9",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.4",
+    "wrangler": "^4.83.0"
+  }
+}
