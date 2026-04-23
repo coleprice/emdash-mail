@@ -24,7 +24,7 @@ describe("admin route", () => {
       expect.arrayContaining([
         expect.objectContaining({
           type: "banner",
-          title: "Cloudflare provider unavailable"
+          title: "Cloudflare companion required"
         })
       ])
     );

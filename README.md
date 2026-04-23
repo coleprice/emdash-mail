@@ -33,7 +33,7 @@ Present in settings but intentionally not implemented yet:
 
 - `cloudflare`
 
-Cloudflare support is deferred because the currently verified EmDash provider runtime does not yet expose a confirmed binding path for a sandboxed `email:deliver` transport plugin. When that path is clear, Cloudflare can slot into the existing provider boundary cleanly.
+Cloudflare Worker binding delivery is planned as an optional companion plugin because the currently verified EmDash standard-plugin runtime does not expose a confirmed binding path for a sandboxed `email:deliver` transport plugin.
 
 ## EmDash Integration Model
 
@@ -134,10 +134,16 @@ Cloudflare Email Service itself can support both Workers bindings and a REST API
 - [Cloudflare Email Service: Workers API](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/)
 - [Cloudflare Email Service: Local development](https://developers.cloudflare.com/email-service/local-development/sending/)
 
-This plugin does not yet implement Cloudflare delivery. The current open design choice is whether to support:
+This standard plugin does not directly implement Cloudflare Worker binding delivery. The intended product shape is:
 
-- a future EmDash runtime bridge to the host Worker's `send_email` binding
-- or a plugin-managed REST API mode with API-token storage
+- keep `emdash-mail` as the marketplace/catalog-safe mail plugin
+- add Cloudflare Worker binding delivery through an optional native companion plugin
+
+Planned companion repo:
+
+- [emdash-mail-cloudflare](https://github.com/coleprice/emdash-mail-cloudflare)
+
+If we later decide to support Cloudflare REST API mode inside the standard plugin, that should be a separate provider mode with explicit API-token settings and documentation.
 
 ## Logging and Runtime Notices
 
@@ -161,7 +167,7 @@ Store a ZeptoMail API key in the settings page.
 
 ### Cloudflare selected
 
-Cloudflare is currently a placeholder in v1 and will report as unavailable.
+Cloudflare Worker binding delivery requires the optional native companion plugin.
 
 ### Test send fails
 

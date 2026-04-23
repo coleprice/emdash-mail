@@ -1,4 +1,5 @@
 import { buildAuthorCreditBlocks } from "./author-credit.js";
+import { CLOUDFLARE_COMPANION_URL } from "../constants.js";
 import type { ConfigHealthIssue, StoredSettings } from "../types.js";
 
 function bannerBlock(issue: ConfigHealthIssue): Record<string, unknown> {
@@ -8,6 +9,24 @@ function bannerBlock(issue: ConfigHealthIssue): Record<string, unknown> {
     title: issue.title,
     description: issue.description
   };
+}
+
+function cloudflareCompanionBlocks(settings: StoredSettings): Array<Record<string, unknown>> {
+  if (settings.provider !== "cloudflare") {
+    return [];
+  }
+
+  return [
+    {
+      type: "section",
+      text:
+        "Cloudflare Worker binding delivery requires the optional EmDash Mail Cloudflare companion plugin. Keep this standard plugin installed for catalog-safe providers and settings, then install the companion only when you need Cloudflare binding support."
+    },
+    {
+      type: "context",
+      text: `Cloudflare companion repo: ${CLOUDFLARE_COMPANION_URL}`
+    }
+  ];
 }
 
 export function buildSettingsBlocks(input: {
@@ -115,8 +134,9 @@ export function buildSettingsBlocks(input: {
     {
       type: "context",
       text:
-        "Console is the recommended local-dev provider. Cloudflare is intentionally deferred until the provider-side integration path is finalized."
+        "Console is the recommended local-dev provider. ZeptoMail is the first production HTTP provider."
     },
+    ...cloudflareCompanionBlocks(settings),
     ...buildAuthorCreditBlocks()
   ];
 }

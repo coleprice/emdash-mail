@@ -1,4 +1,5 @@
 import { isValidEmail } from "../settings.js";
+import { CLOUDFLARE_COMPANION_URL } from "../constants.js";
 import type {
   ConfigHealthIssue,
   PluginContextLike,
@@ -56,9 +57,9 @@ export function getConfigHealthIssues(
   if (settings.provider === "cloudflare") {
     issues.push({
       variant: "error",
-      title: "Cloudflare provider unavailable",
+      title: "Cloudflare companion required",
       description:
-        "Cloudflare is present in the settings schema, but delivery is not implemented yet in this plugin."
+        `Cloudflare Worker binding delivery requires the optional native companion plugin: ${CLOUDFLARE_COMPANION_URL}`
     });
   }
 

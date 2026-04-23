@@ -1,6 +1,7 @@
 # TODO v2
 
-- Add Cloudflare support once EmDash exposes a verified provider-side binding path, or decide explicitly to support Cloudflare Email Service via REST API instead.
+- Create the optional `emdash-mail-cloudflare` native companion plugin for Cloudflare Worker `send_email` binding delivery.
+- Decide whether this standard plugin should also support Cloudflare Email Service REST API mode with explicit API-token settings.
 - Consider optional provider placeholders or full implementations for `sendgrid`, `mailgun`, and `ses`.
 - Expand normalized message support if EmDash core adds richer email fields such as `replyTo`, `cc`, `bcc`, headers, or metadata at the pipeline boundary.
 - Add richer provider health checks where the provider API supports them cleanly.

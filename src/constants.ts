@@ -2,6 +2,8 @@ export const PLUGIN_ID = "emdash-mail";
 export const PLUGIN_VERSION = "0.1.0";
 export const PLUGIN_LABEL = "EmDash Mail";
 export const SANDBOX_ENTRYPOINT = "emdash-mail/sandbox";
+export const CLOUDFLARE_COMPANION_URL =
+  "https://github.com/coleprice/emdash-mail-cloudflare";
 
 export const ZEPTOMAIL_API_URL = "https://api.zeptomail.com/v1.1/email";
 export const RUNTIME_ERROR_TTL_MS = 7 * 24 * 60 * 60 * 1000;
