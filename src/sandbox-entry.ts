@@ -1,10 +1,10 @@
-import { definePlugin } from "emdash";
+import type { SandboxedPlugin } from "emdash/plugin";
 import { createMailService } from "./mail/mail-service.js";
 import { normalizeOutboundMessage } from "./mail/normalize-message.js";
 import { handleAdminRoute } from "./routes/admin.js";
 import { getSettings, seedDefaultSettings } from "./settings.js";
 
-export default definePlugin({
+export default {
   hooks: {
     "plugin:install": {
       handler: async (_event: unknown, ctx: unknown) => {
@@ -39,4 +39,4 @@ export default definePlugin({
       }
     }
   }
-});
+} satisfies SandboxedPlugin;
